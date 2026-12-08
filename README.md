@@ -1,171 +1,133 @@
-# Echo-Net
+The EchoNet handheld reader with its half-wave dipole antenna The EchoNet handheld reader: PCB, 3D-printed case, OLED, buttons and the dipole antenna.
+
+🎯 Summary
+
+EchoNet is a low-cost, open-source handheld UHF RFID reader for counting bats while they hibernate. Instead of crawling around a cave and tallying colored wing bands by eye, a researcher sweeps the reader past roosts and it logs every tag it hears to a micro SD card, counting each bat once. The reader is built from a SparkFun M7E Hecto RFID module, a custom 70 x 65 mm PCB, firmware written in Rust (Embassy), a 3D-printed half-wave dipole antenna and a normal USB phone power bank. It is built by students of the Open Source Hardware Enterprise (oshe.io) at Michigan Technological University, together with the CFRES department, to help the DNR and researchers track how many bats winter in each cave and how they move between caves, which matters for the fight against white-nose syndrome.
+
+The same pieces work for anything small that can carry a tag: inventory, equipment, other wildlife.
+
+Project state: functional prototype (Fall 2026). The reader works end to end and beats its battery target. The tiny bat-sized tag antenna does not yet reach its read-range target (see What's still missing).
+
+🦇 The problem
+
+White-nose syndrome is killing bats across the Upper Peninsula. Researchers at Michigan Tech CFRES want to know how many bats hibernate in each cave and how they move between hibernacula over the winter. Today that means color-coded wing bands counted by hand. EchoNet replaces that with a small RFID tag on each bat and a reader that counts them automatically.
+
+The original plan was two systems: a passive reader at the cave entrance that logs bats coming and going, and a handheld reader for counting roosting bats. Both were developed in semester 1. With a smaller team in semester 2, the entrance system was dropped and the work focused on the handheld.
 
-This project aims to assist bat research by creating a small lightweight external RFID tracking device. This device would allow researchers to easily tag bats with external tags, reducing the invasiveness of the process and allowing them to obtain data on the movement of bats. 
+🛠️ What EchoNet does (test results, Fall 2026)
+	Result
+Battery life	9.75 h + 0-15 min measured on a 10,000 mAh power bank (Nov 17-18, 2026); target 8 h; theory 14.04 h
+Reader power draw	~0.30 A at low output up to 0.57 A (2.85 W) at the 27 dB maximum
+Read range, commercial tag (RF600981, 50 x 50 mm)	up to 3 m; target 2.5 m, met
+Read range, our custom bat-sized tag	3-6 in; target 2.5 m, not met
+Tag orientation	no effect on the commercial tag; custom tag reads in one orientation only
+Repeated detection	tag in range is always read
+Tag cost	~$5 to $0.64 per RFID chip (LXMS21ACMK-258)
+Dipole antenna (measured)	S11 about -16 dB, SWR 1.38 near 915 MHz
+Unique tag storage	~100,000 tags de-duplicated in external PSRAM (about 10,000 would fit in internal SRAM)
 
-While these devices are being developed with the intention of bats in mind their applications can stretch beyond that of bats. This project sets a platform for using small RFID tags to track not just animals but anything that can be tagged, allowing for branching in fields such as inventory management or item tracking.
+Reader features:
 
-<div align="center">
-<img src="https://github.com/OSHE-Github/Echo-Net/blob/main/Media/finishAntenna.jpg" alt="Final Assembled Reader" width="229" height="256" style="transform: rotate(45deg);">
+Live bat count and power level on the OLED main menu
+Buttons to start and stop reading, so the reader only transmits when you want it to
+Every unique tag logged to a micro SD card
+Restores from the last session after a power loss
+Configurable RFID output power (trade range for battery life)
+Handles hundreds of tag reads per second without duplicate entries
 
-Figure 1: Final Reader Prototype
-</div>
+Full numbers, plots and the test procedure: Documentation/testing/ (add).
 
-# Problem Statement
-In the UP bats are being killed due to an invasive fungus called the white noise fungus. This is causing a sharp decline in the bat population. A group of researchers at the Michigan Technological University CFRES Department are working to research these bats and attempt to counteract the effects of this fungus. One of their goals is to track the movement of the bats during the winter months, evaluating how they travel between hibernaculums. 
+📂 Documentation
+Start here	Link
+How it works, specs	Documentation/overview
+Safety and animal welfare (read first)	Documentation/overview/safety.md
+Building the reader	Documentation/build
+Firmware setup (Rust + Embassy)	Documentation/software/install.md
+Using the reader in the field	Documentation/operate
+Tag and antenna design	Documentation/antenna
+Results	Documentation/testing/results.md
+📋 Repository Structure
 
-Their current strategy for tracking the bats is color tags which are attached to the wing of the bat and then manually counted through the winter to get a rough estimate of their movement patterns. The goal of this project is to design a system that utilizes small RFID tags to track the bats remotely through a system at the entrance of the cave to determine when and where the bats are moving. In addition a handheld device will also be designed for the cave to be swabbed for the current bat that are present.
+(Edit to match your actual folders.)
 
-# Methodology
-## Overview 
+Folder	Contents
+Hardware/Reader-PCB/	KiCad project for the 70 x 65 mm reader board
+Hardware/Antenna-Dipole/	3D-printed body and copper-pipe half-wave dipole
+Hardware/Tag-Antenna/	Flex PCB tag antenna (KiCad) and OpenEMS simulation scripts
+CAD/	Reader case and antenna mount (STEP / 3MF)
+Firmware/	Rust + Embassy firmware for the reader
+BOMs/	Bills of materials
+Documentation/	Build guide, usage, test results
+Media/	Photos, renders, plots
+Archive/	Semester 1 Arduino prototype, early cloverleaf antenna
+🔬 How it works
 
-To start the design a general block diagram of the system was laid out as seen in Figure 2. This system has three main sections, one of which was manually focused on this semester in the data. The power system was also evaluated, and the interrupt system was left for future semesters.
+Radio. The tags are UHF RFID (860-940 MHz). The FCC allows 902-928 MHz in the US, so EchoNet is tuned to 915 MHz, which also suits the M7E Hecto module. At 915 MHz the wavelength is 0.328 m, which sets the length of most of our antennas.
 
-<div align="center">
-<img src="Media/systemBlockDiagram.png" alt="System Block Diagram for Reader" width="450" style="transform: rotate(45deg);">
+Reader. An Arduino Nano-style board runs the firmware and talks to the M7E Hecto over a level shifter (CD74HC4050E, 5 V to 3.3 V). The reader started as a proto board in semester 1 and moved to a custom PCB in semester 2, which added the display and buttons. Power comes from a standard USB power bank.
 
-Figure 2: System Block Diagram for Reader
-</div>
+Firmware. Semester 1 used Arduino code. Semester 2 is a rewrite in Rust with Embassy for memory safety, built-in testing with Cargo and good concurrency support.
 
-## Power
+De-duplication. One tag can be read many times a second. Checking the SD card on every read would be too slow, so the firmware keeps a copy of every tag already seen in RAM. Internal SRAM (512 KB) also holds the firmware and only fits about 10,000 tags, so the reader uses 8 MB of external PSRAM, which holds 100,000+.
 
-Solar energy was evaluated early in the design process but rejected due to the persistent snow cover that would obscure panels for weeks or months, and the maintenance challenges, as clearing snow is not feasible for this remote operation.
+Antennas. We built and tested two reader antennas:
 
-Given these constraints, wind energy was the only viable renewable power source capable of providing continuous, unattended operation throughout the winter season.
+Antenna	Polarization	Notes
+Half-wave dipole (used)	Linear	Simple, rugged, lightweight, easy to build from copper pipe and a printed body. S11 about -16 dB at 915 MHz.
+Cloverleaf	Circular	S11 about -23 dB at 914 MHz, but fragile and needs a mold to form the leaves
 
-The turbine was developed for deployment near cave environments where bat activity is dense and unpredictable. Because of this, the mechanical subsystem had to meet strict biological safety requirements. The project guidelines emphasized that no component of the power-generation system could pose a serious risk of injury to the bats.
+Tags. The tag has to fit on a bat, so the target footprint is 13.5 x 6 mm. We compared several chips:
 
-Traditional horizontal‑axis turbines with exposed, high‑speed blades were immediately ruled out due to their high tip‑speed ratios that could harm the bats.
+Tag	Cost	Verdict
+UHF Tag Magic series	~$5	Expensive, hard to source
+LXMS21ACMK-258	$0.64	Chosen: reference antenna available, stocked at Digikey
+RF600981	$0.40	Great range, but 50 x 50 mm is far too big (used as a range benchmark)
+LXMSJZNCMH-225	$0.67	Read range not good enough
+LXTBKZMCMG-010	$4.33	Needs a large metal surface
+💻 Getting Started
+Read the Safety section below and Documentation/overview/safety.md.
+Order the PCB from Hardware/Reader-PCB/ and the parts in BOMs/.
+Print the case and antenna body from CAD/, cut and assemble the copper dipole.
+Solder the board, flash the firmware from Firmware/ (see Install).
+Insert a micro SD card, connect a USB power bank, and press start. The OLED shows the bat count and power level.
+Tune the output power: higher is more range, lower is more battery life.
 
-To satisfy the safety requirement while still enabling continuous power generation, we selected a helical‑bladed VAWT. This geometry offers several advantages in a cave‑adjacent or wildlife‑dense environment. First, there is no high‑speed blade tips because the rotational velocity is distributed more evenly along the height of the rotor. Also, there is a smooth, continuous surfaces that reduce the likelihood of injury upon incidental contact. Additionally, it has omnidirectional operation, eliminating the need for yaw mechanisms or exposed linkages. Another benefit is its lower startup torque compared to some HAWT designs, which is beneficial in low‑wind cave entrances. The helical profile also ensures more uniform torque production over the rotation cycle, reducing vibration and mechanical stress on the generator shaft.
+Questions, ideas and other OSHE projects: oshe.io and the OSHE GitHub.
 
-The entire embedded system requires a small but continuous power budget. Based on preliminary load analysis of the RFID reader, microcontroller, and data‑logging components, the turbine was designed to produce 0.5–1 W under typical winter wind conditions.
+🚧 What's still missing
+Bat-sized tag range. Our custom flex PCB tag antenna reads at only 3-6 inches versus the 2.5 m goal. Fitting a reference antenna design into 13.5 x 6 mm cost too much range. Next: more OpenEMS iterations and flex PCB test batches.
+Custom tag orientation. The custom tag only reads in one orientation.
+Durability / cave readiness testing (cold, moisture, rough handling).
+Reading bats in boreholes and crevices, not yet characterized.
+Passive cave-entrance reader that logs bats entering and leaving (dropped after semester 1; the wind-turbine power concept was also set aside).
+Battery life is measured with a single, somewhat degraded power bank; more packs and temperatures are needed.
+Final BOM, wiring/assembly guide with photos (update as appropriate).
+⚠️ Safety in one paragraph
 
-To meet the 0.5–1 W requirement, the a NEMA 23 stepper motor was chosen for the design, which demonstrated an approximate 12 V peak‑to‑peak open‑circuit voltage when spun manually at expected speeds.
+The reader transmits UHF RF at up to 27 dB output; keep it pointed away from people, stay inside FCC limits for 902-928 MHz, and run it at the lowest power that works. The power bank is a lithium battery: do not puncture, short, or charge it unattended. Tags and handling: do not attach tags to live bats without approval and training from CFRES and the DNR, and follow your permit conditions. Tag weight and attachment method are not yet characterized in this repository. Cave work has its own hazards (cold, falls, and bat disturbance during hibernation); never go alone, and avoid unnecessary disturbance and cross-contamination between caves. Details: Safety.
 
-## Data
+👥 Team
 
-The first part of the data system is the reader design, this encompasses the microcontroller and module board for reading the data from the tags as well as storing it on our SD card for later data analysis.
-	
-For our reader module we utilized the SparkFun Simultaneous RFID Reader M7E Hecto board, this board is able to read UHF RFID such as the ones that we are using. By utilizing this development board we were able to reduce the complexity of our RFID reader ensuring increasing the speed in which we could develop a working prototype and test the other components of our system.
+Current team (Fall 2026): Eric Riebe and Jacob Hatch.
 
-For the microcontroller of our project we used an Arduino Nano. We chose to use this to do the simplest of implementing, there was discussion about using an Atmega328-PU for reduced power consumption but due to the ease of implementations of the Nano we ultimately went with it. In the future if power consumption becomes a problem the design may be changed to utilize something other than an Arduino to reduce power.
+Past contributors (Spring 2026 / semester 1): add names.
 
-The rest of the reader design consisted of a logic level shifter and a SD card module. The level shifter allows for the 5V logic of the Arduino to be shifted to the 3.3V of the SparkFun M7E Hecto board. The SD card was used to store the data that was collected by the device for later data manipulation. A full schematic over our design can be seen in Figure 3.
+Partners: Michigan Tech CFRES; Michigan DNR (intended users).
 
-<div align="center">
-<img src="Media/readerSchemitic.png" alt="Reader Schemitic" width="400" style="transform: rotate(45deg);">
+🤝 Project Sponsors
 
-Figure 3: Reader Schematic
-</div>
+Add sponsor name(s) and logo(s) here.
 
-The code for the reader is relatively simple. It leverages the example code from the SparkFun_UHF_RFID_Reader library constant reading example. With the addition of writing to the SD card through some simple helper functions the data collected on the SD card can be seen in Figure 4. There is also an option to enable a required trigger hold in order to start reading.
+⚖️ License
 
-<div align="center">
-<img src="Media/SDCardReadout.png" alt="Reader Schemitic" width="400" style="transform: rotate(45deg);">
+Every file in this repository is covered by one of the licenses below.
 
-Figure 4: SD Card Data Collection Readout
-</div>
+LICENSE-SOFTWARE (GNU GPL v3): all source code, firmware, scripts and configuration files, including /Firmware and any code in /Archive.
 
-The next stage in our data collected system is the antenna that is used to transmit to the tags. Three designs for an antenna were initially tested, a helical antenna, a clover leaf antenna, and a half dipole antenna. 
+LICENSE-HARDWARE (CERN-OHL-S v2): all hardware design files and documentation, including /Hardware, /CAD, /BOMs, hardware in /Archive, and this README.
 
-A ½ wave dipole antenna was decided on and constructed using copper pipe and a 3D-printed body. This resulted in an antenna that was durable, simple to construct, and lightweight/mobile. The dipole antenna was only decided on after both attempting to create other styles of antennas such as a helical and cloverleaf antenna, and after testing some 915MHz antennas we had lying around. 
+Media (CC BY-SA 4.0): photos, renders and other images, including everything in /Media.
 
-The helical antenna was not selected due to its large size and directionality. It was difficult to get it aligned properly which resulted in missed reading. In addition its large size made it impractical for a hand held antenna. The cloverleaf's setbacks were in the form of its fragility and lower read range. With there being little structure to the cloverleaf, concerns around its ability to survive a winter in the cave resulted in the decision to favor the more robust half dipole design.
+Any file not clearly covered above falls under CERN-OHL-S v2.
 
-The initial design of this antenna was done in Matlab antenna designer, with a rendering of the half dipole antenna being seen in Figure 5. In addition the directivity of the antenna can be seen in Figure 5. This shows that the antenna can read the tags in any direction as it is circularly polarized.  Finally an S11 plot is in Figure 6, this plot as a dip at 915 MHz down to -15dB which shows that the antenna is most efficient at a frequency of 915 MHz which is desired.
-
-<div align="center">
-<img src="Media/halfDipoleDesign.png" alt="Reader Schemitic" width="100" style="transform: rotate(45deg);">
-
-Figure 5: Half Dipole Antenna Design
-</div>
-
-<div align="center">
-<img src="Media/halfDpA(something).png" alt="Reader Schemitic" width="500" style="transform: rotate(45deg);">
-
-Figure 6: HalfDipole Antenna S11 Plot
-</div>
-
-The final part of our design was the selection of a tag which is attached to the bat. The tag was the Impinj Monza R6P, which can be read between the frequencies of 860 - 940 Mhz. It also has a small size of 2.6x2.6x0.8mm which help to reduce the weight that is attached to the bat.
-
-<div align="center">
-<img src="https://github.com/OSHE-Github/Echo-Net/blob/main/Media/Bat_Band_Example.jpeg" width="300" style="transform: rotate(45deg);">
-
-Figure 7: Example of a Tag and Band Attached to a Bat
-</div>
-
-In addition to the tags internal antenna which is very small a circular antenna was attached to the tag as seen in Figure 8. This was done to increase the read range and directionality of the tag. By utilizing this the read range was able to be significantly increased along with making the tag easier to read in different orientations.
-
-<div align="center">
-<img src="Media/tag&antenna.jpg" alt="Reader Schemitic" width="229" height="256" style="transform: rotate(45deg);">
-
-Figure 8: Tag with Circular Antenna
-</div>
-
-# Results
-## Power
-The current motor in our turbine design can produce around 12V when spun in ideal condition as seen in Figure 9.  
-
-<div align="center">
-<img src="Media/Oscope.png" alt="Reader Schemitic" width="300" style="transform: rotate(45deg);">
-
-Figure 9: Oscilloscope Readings 
-</div>
-
-To determine the amount of power that needed to be generated the power consumption of the read was measured at different dB output. The results of the this testing can be seen in Figure 10. The general operating range of this device is between  20-27 dB which means that on average  it will be consuming between 2-2.85 watts. This means that having the power completed provided my the turbine is impractical. To compensate for this battery options were evaluated.
-
-<div align="center">
-<img src="Media/ReaderpowerPlot.png" alt="Reader Schemitic" width="400" style="transform: rotate(45deg);">
-
-
-Figure 10: Read Power Consumption based on Output dB
-</div>
-
-The first battery option evaluated was a car battery that would be left at the stationary site to supplement the turbine. Assuming a car battery of 12.8V and 60 Ahr it can be determined that there 786 Whr. Assuming that there is 90% efficiency in the step down to operating voltage and that the battery should not be operated below 50%, as recommended for lead acid batterying the device could be powered for 3.83 days straight. 
-
-Another option that was evaluated was a hand held power brick used for charging phones. An example that was found commercially available had an estimated 20,000 mAhr at 3.7V which equates to 74 Whr. Assuming the same 90% efficiency that was had with the car battery it was determined that the device could be powered for 17.8 hrs. This provides a viable hand held power solution in a light weight portable package
-
-
-## Data
-
-Using a Micro VNA the characteristics of out half dipole antenna were measured as seen in Figure 11, and summarized in Table x. This data is closely aligned with the that of the simulation with the desired S11 LOGMAG being around -15 dB and the impedance of the antenna being 50 Ω. 
-
-<div align="center">
-<img src="Media/VNA.jpg" alt="Reader Schemitic" width="400" style="transform: rotate(45deg);">
-	
-Figure 11. Nano VNA Data for Half Pole Antenna
-
- 
-
-Table 1. Data from Nano VNA for Half Pole Antenna 
-| Parameter        | Setting | Value    |
-|------------------|--------|----------|
-| S11 LOGMAG       | 10 dB  | -15.98 dB |
-| S11 R            | 100 Ω  | 50.63 Ω  |
-| S11 X            | 100 Ω  | 16.19 Ω  |
-| SWR              | 250 m  | 1.378    |
-</div>
-
-With this antenna design the read range was measured with 4 different configurations as seen in Figure 12. The first one was with the tag on the mental band. With this configuration no read range was able to occur. This was hypothesized to be due to the JB weld that was used to connect the tag to the band. This is further supported by the fact that when the tag is removed from the band but left in close proximity to the band the tag can be read. This leads to the belief that it is not the metal of the band that is hindering the read range. 
-
-The next configuration that was tested was the tag with no band or additional antenna. The read range in this configuration was very limited, only around a few centimeters and was very orientation dependent. 
-To compensate for the short read range a loop antenna was added to the tag to increase the range. This had an immediate effect with the read range jumping up to 1-1.5 meters and the tags being less orientation dependent while being read. In addition while not being consistent that the maximum range the tags were detected up to was 2.5m. 
-<div align="center">
-<img src="Media/RFIDrange.png" alt="Reader Schemitic" width="400" style="transform: rotate(45deg);">
-
-Figure 12. Read Range of the Tags in Different Configurations
-</div>
-
-
-# Future Work
-To advance this project forward custom flex PCBs will be designed such as the reference in Figure 13. This flex PCB will then be epoxied to the banners with the additional loop antenna confined with them. To determine the optimal antenna design multiple lengths, widths, and dielectrics will be tested. By creating a swab of these antenna designs it will be able to determine the ideal design for read range. 
-<div align="center">
-<img src="Media/PCBantenna.png" alt="Reader Schemitic" width="400" style="transform: rotate(45deg);">
-
-Figure 13. Mock-Up of Possible PCB Antenna 
-</div>
-
-
-
-In addition to this a PCB will also be designed for the reader design. Currently it is only a prototype board which works great for testing and rapid prototyping but for future designs a PCB will be made to make it more robust and easier to assemble. 
-Additional testing also needs to be completed for battery option testing. Two options were evaluated for viability but neither has yet been tested to confirm life span. In addition the trickle charge from the wind turbine should be added into the life span of the car battery option. In addition to this to decrease power consumption low power interpret monitoring can also be evaluated.
+Developed under the Michigan Technological University Open Source Hardware Enterprise (oshe.io).
