@@ -15,7 +15,7 @@ White-nose syndrome is killing bats across the Upper Peninsula. Researchers at M
 The original plan was two systems: a passive reader at the cave entrance that logs bats coming and going, and a handheld reader for counting roosting bats. Both were developed in semester 1. With a smaller team in semester 2, the entrance system was dropped and the work focused on the handheld.
 
 🛠️ What EchoNet does (test results, Fall 2026)
-	Result
+** Result **
 Battery life	9.75 h + 0-15 min measured on a 10,000 mAh power bank (Nov 17-18, 2026); target 8 h; theory 14.04 h
 Reader power draw	~0.30 A at low output up to 0.57 A (2.85 W) at the 27 dB maximum
 Read range, commercial tag (RF600981, 50 x 50 mm)	up to 3 m; target 2.5 m, met
@@ -48,7 +48,7 @@ Tag and antenna design	Documentation/antenna
 Results	Documentation/testing/results.md
 📋 Repository Structure
 
-(Edit to match your actual folders.)
+**(Edit to match your actual folders.)**
 
 Folder	Contents
 Hardware/Reader-PCB/	KiCad project for the 70 x 65 mm reader board
@@ -84,6 +84,7 @@ LXMS21ACMK-258	$0.64	Chosen: reference antenna available, stocked at Digikey
 RF600981	$0.40	Great range, but 50 x 50 mm is far too big (used as a range benchmark)
 LXMSJZNCMH-225	$0.67	Read range not good enough
 LXTBKZMCMG-010	$4.33	Needs a large metal surface
+
 💻 Getting Started
 Read the Safety section below and Documentation/overview/safety.md.
 Order the PCB from Hardware/Reader-PCB/ and the parts in BOMs/.
@@ -94,7 +95,7 @@ Tune the output power: higher is more range, lower is more battery life.
 
 Questions, ideas and other OSHE projects: oshe.io and the OSHE GitHub.
 
-🚧 What's still missing
+🚧 Still in Progress
 Bat-sized tag range. Our custom flex PCB tag antenna reads at only 3-6 inches versus the 2.5 m goal. Fitting a reference antenna design into 13.5 x 6 mm cost too much range. Next: more OpenEMS iterations and flex PCB test batches.
 Custom tag orientation. The custom tag only reads in one orientation.
 Durability / cave readiness testing (cold, moisture, rough handling).
@@ -102,7 +103,6 @@ Reading bats in boreholes and crevices, not yet characterized.
 Passive cave-entrance reader that logs bats entering and leaving (dropped after semester 1; the wind-turbine power concept was also set aside).
 Battery life is measured with a single, somewhat degraded power bank; more packs and temperatures are needed.
 Final BOM, wiring/assembly guide with photos (update as appropriate).
-⚠️ Safety in one paragraph
 
 The reader transmits UHF RF at up to 27 dB output; keep it pointed away from people, stay inside FCC limits for 902-928 MHz, and run it at the lowest power that works. The power bank is a lithium battery: do not puncture, short, or charge it unattended. Tags and handling: do not attach tags to live bats without approval and training from CFRES and the DNR, and follow your permit conditions. Tag weight and attachment method are not yet characterized in this repository. Cave work has its own hazards (cold, falls, and bat disturbance during hibernation); never go alone, and avoid unnecessary disturbance and cross-contamination between caves. Details: Safety.
 
@@ -110,13 +110,10 @@ The reader transmits UHF RF at up to 27 dB output; keep it pointed away from peo
 
 Current team (Fall 2026): Eric Riebe and Jacob Hatch.
 
-Past contributors (Spring 2026 / semester 1): add names.
+Past contributors (Spring 2026 / semester 1): Eric Riebe, Keegan Henderson, Alex Ossenheimer, and Jayden Heller
 
-Partners: Michigan Tech CFRES; Michigan DNR (intended users).
+Partners: Michigan Tech CFRES
 
-🤝 Project Sponsors
-
-Add sponsor name(s) and logo(s) here.
 
 ⚖️ License
 
