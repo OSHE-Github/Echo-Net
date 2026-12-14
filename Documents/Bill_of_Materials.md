@@ -38,6 +38,8 @@
 
 
 ## RFID Tag 
+| Part | Quantity | Price |
+|------|----------|-------|
 | [Murata LXMS21ACMK-258 RFID Tag](https://www.digikey.com/en/products/detail/murata-electronics/LXMS21ACMK-258/25894255) | 4 | $0.64 |
 
 ## Total Cost: $569.07
