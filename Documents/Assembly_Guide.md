@@ -25,7 +25,7 @@ Follow this soldering order so tight connectors and tall components do not get i
 ## 3. Flash the firmware
 
 1. Seat any socketed modules/boards onto their headers and connect the unit to your computer over USB.
-2. Compile and upload the firmware using your configured toolchain or IDE.
+2. Compile and upload the firmware using the instructions in the [Software Setup Guide](Software_Setup_Guide.md).
    - Verify that the upload completes without serial errors and check the serial monitor for expected startup output.
 
 ---
