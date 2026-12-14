@@ -19,8 +19,8 @@ Follow this soldering order so tight connectors and tall components do not get i
 2. Press **M2 heat inserts** into the designated bosses on the printed case using a soldering iron set to the appropriate temperature for your filament.
    - Keep the tip aligned straight with each insert so it seats flush without mushrooming the surrounding plastic.
 3. Seat the soldered board into the case and secure it with fasteners into the M2 heat inserts.
-4. Add a small dab of **hot glue** to the **U.FL** connector once seated, as U.FL connections tend to work loose or pop off easily.
-5. Apply a small amount of glue to the **case stake** (retention post) to stop the board from pushing back against the case when inserting cables or handling the unit.
+4. Apply a small amount of glue to the **case stake** (retention post) to stop the board from pushing back against the case when inserting cables or handling the unit.
+5. Add a small dab of **hot glue** to the **U.FL** connector once seated, as U.FL connections tend to work loose or pop off easily.
 
 ## 3. Flash the firmware
 
