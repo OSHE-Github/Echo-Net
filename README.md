@@ -47,17 +47,29 @@ Additional implemented capabilities:
 | `LICENSE` | Repository license |
 | `README.md` | Project overview |
 
-## 🔬 How It Works
+## 🔬 Methodology & Design Decisions
 
-**Frequency & Radio.** Tags provided by CFRES operate in the 860–940 MHz range. Because the FCC permits UHF RFID between 902–928 MHz, 915 MHz was selected and matches the M7E Hecto RFID module. At 915 MHz, the wavelength is 0.328 m.
+EchoNet was developed iteratively from the field use case: turn the need to count tagged bats in caves into requirements, compare implementation options against cost, size, usability, and reliability, then prototype and verify the integrated reader. The design evolved through a critical design review, system check-off, and final evaluation; test results informed which trade-offs were acceptable and which remained limitations.
 
-**Reader Hardware.** Board design started on a prototype board in semester 1 and moved to a custom 70 x 65 mm PCB in semester 2 (V1 Sept. 2026 / V2 Oct. 2026), adding buttons and a display for the user interface, a microSD card for data storage, and power from a portable phone charger / 10,000 mAh battery.
+### Scope and operating concept
 
-**Firmware & Memory.** Development transitioned from Arduino in semester 1 to Rust + Embassy in semester 2 for memory safety/reliability, development efficiency, Cargo testing, and concurrency. Because hundreds of tags can be read per second, checking the SD card on every read is too slow, so seen tags are tracked in RAM: 512 KB internal SRAM also holds firmware (~10,000 tags), while 8 MB external PSRAM stores ~100,000 tags.
+The initial concept was a passive reader at a cave entrance to record bats entering and leaving. In collaboration with CFRES, the team also developed a handheld reader, which remained useful as the team became smaller in the second semester. The passive entrance system was therefore removed from scope so effort could focus on making the handheld device usable and testable. This was a scope decision based on team capacity and the partner's use case, not a change to the overall goal of supporting bat research.
 
-**Half-Wave Dipole Antenna.** Linearly polarized (tag orientation matters somewhat when flying through the air), lower gain and omnidirectional, straightforward to assemble, and robust for field use.
+### Radio, tag, and antenna choices
 
-**Tags.** Original CFRES tags were ~$5 and hard to source. In semester 2, the LXMS21ACMK-258 ($0.64, stocked on DigiKey, with reference antenna designs) was selected and simulated with OpenEMS to fit a 13.5 x 6 mm footprint.
+- **Frequency:** CFRES tags operate from 860–940 MHz. The reader uses 915 MHz because it is within the U.S. UHF RFID band (902–928 MHz) and is supported by the selected M7E Hecto module.
+- **Tag:** The original tag was about $5 and difficult to source. The LXMS21ACMK-258 was selected as a lower-cost ($0.64), readily available part with reference antenna designs. The trade-off is that it needs a custom antenna to meet the 13.5 x 6 mm footprint. OpenEMS simulations were used while developing that compact design.
+- **Antenna:** Circular polarization (cloverleaf) was considered to reduce sensitivity to tag orientation, but it is more complex to build and requires a forming mold. A half-wave dipole was chosen for its simpler construction and field robustness; its linear polarization means orientation can matter. Results show the trade-off: the commercial 50 x 50 mm tag read up to 3 m, while the downsized custom tag read at 3–6 inches and only in one orientation.
+
+### Reader, firmware, and data handling
+
+The reader progressed from a prototype board to a 70 x 65 mm PCB. Buttons and a display were added so a user can control a session and see the bat count; microSD provides persistent logging, and a 10,000 mAh portable battery supports field use.
+
+Firmware development moved from Arduino to Rust with Embassy. The team chose Rust for compile-time memory-safety checks and existing team experience, and Embassy/Cargo for asynchronous concurrency and an integrated build-and-test workflow. Because the reader can encounter hundreds of tag reads per second, consulting the SD card for every duplicate would be too slow. The firmware instead keeps seen tags in memory: external 8 MB PSRAM provides room for roughly 100,000 tags, while internal SRAM is also needed by the firmware.
+
+### Verification and resulting trade-offs
+
+Design choices were checked against practical targets, including at least 2.5 m read range, operation across tag orientations, reliable repeated reads, and at least 8 hours of battery life. The commercial tag exceeded the range target at up to 3 m, but it is larger than the intended tag footprint. The custom tag met the size goal but not the range target, making antenna miniaturization a known performance trade-off rather than a solved requirement. Battery testing measured approximately 9 hours 45 minutes to 10 hours, exceeding the 8-hour target; the theoretical estimate was 14.04 hours assuming 80% battery efficiency. These results guide future antenna and field-readiness work.
 
 
 ## 👥 Team
