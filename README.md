@@ -2,8 +2,6 @@
 
 <p align="center">
   <img src="Media/EchoNet_FinalDesign.jpg" alt="EchoNet final handheld reader design" width="520">
-  <br>
-  <sub><em>EchoNet handheld reader enclosure and display assembly</em></sub>
 </p>
 
 The EchoNet handheld reader with its half-wave dipole antenna: PCB, 3D-printed case, display, buttons, and dipole antenna.
