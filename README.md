@@ -59,12 +59,8 @@ Additional implemented capabilities:
 
 **Tags.** Original CFRES tags were ~$5 and hard to source. In semester 2, the LXMS21ACMK-258 ($0.64, stocked on DigiKey, with reference antenna designs) was selected and simulated with OpenEMS to fit a 13.5 x 6 mm footprint.
 
-## 🚧 Planned Testing & Next Steps
 
-- Improve read range and orientation performance of the downsized 13.5 x 6 mm custom tag antenna (currently 3–6 inches vs. 2.5 m target).
-- Complete remaining validation tests: read range, read consistency, tag orientation angles, number of concurrent readings, time duration to read tag, proper removal of repeat tags, battery life across additional testing, durability / cave readiness, and reading bats in boreholes.
+## 👥 Team
 
-## 👥 Team & Partners
+- **Team:** Eric Riebe, Jacob Hatch, Alex Ossenheimer, Keagen Henderson, and Jayden Heller
 
-- **Team:** Eric Riebe and Jacob Hatch
-- **Partners & Stakeholders:** Michigan Tech Open Source Hardware Enterprise (OSHE), Michigan Tech CFRES, and the DNR
