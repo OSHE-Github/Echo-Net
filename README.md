@@ -38,14 +38,14 @@ Additional implemented capabilities:
 
 | Folder / File | Contents |
 |---------------|----------|
-| `CAD/Antenna/` | Antenna CAD files |
-| `Documents/` | Project documentation and guides |
-| `Media/` | Photos, plots, and renders |
-| `PCB_Files/` | Reader PCB files |
-| `Software/` | Firmware and software files |
-| `.gitignore` | Git ignore rules |
-| `LICENSE` | Repository license |
-| `README.md` | Project overview |
+| [`CAD/Antenna/`](CAD/Antenna/) | Antenna CAD files |
+| [`Documents/`](Documents/) | Project documentation and guides |
+| [`Media/`](Media/) | Photos, plots, and renders |
+| [`PCB_Files/`](PCB_Files/) | Reader PCB files |
+| [`Software/`](Software/) | Firmware and software files |
+| [`.gitignore`](.gitignore) | Git ignore rules |
+| [`LICENSE`](LICENSE) | Repository license |
+| [`README.md`](README.md) | Project overview |
 
 ## 🔬 Methodology & Design Decisions
 
@@ -75,4 +75,3 @@ Design choices were checked against practical targets, including at least 2.5 m 
 ## 👥 Team
 
 - **Team:** Eric Riebe, Jacob Hatch, Alex Ossenheimer, Keagen Henderson, and Jayden Heller
-
