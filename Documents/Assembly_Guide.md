@@ -22,13 +22,13 @@ Follow this soldering order so tight connectors and tall components do not get i
 4. Apply a small amount of glue to the **case stake** (retention post) to stop the board from pushing back against the case when inserting cables or handling the unit.
 
 <p align="center">
-<img src="../Media/Board_Hot_Glued.jpg" width="320">
+<img src="../Media/Board_Hot_Glued.jpg" width="275">
 </p>
 
 6. Add a small dab of **hot glue** to the **U.FL** connector once seated, as U.FL connections tend to work loose or pop off easily.
 
 <p align="center">
-<img src="../Media/UFL_Hot_Glued.jpg" width="320">
+<img src="../Media/UFL_Hot_Glued.jpg" width="275">
 </p>
 
 ## 3. Flash the firmware
