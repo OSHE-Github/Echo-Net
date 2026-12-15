@@ -38,7 +38,19 @@ Follow this soldering order so tight connectors and tall components do not get i
    - Verify that the upload completes without serial errors and check the serial monitor for expected startup output.
 
 ---
+# RFID Tags
+1. Cut tag down to desired size from full sheet
+   
+<p align="center">
+<img src="../Media/Sheet_of_RFID_Antennas.webp" width="275">
+</p>
 
+2. Use solder paste and a heat gun to carefully solder on RFID Tag
+   
+<p align="center">
+<img src="../Media/Soldered_Tag.jpg" width="275">
+</p> 
+   
 # Antenna
 
 1. Download the `.stl` file for the antenna case.
