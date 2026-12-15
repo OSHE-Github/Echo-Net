@@ -20,7 +20,7 @@ The initial goal was a passive system at the cave entrance that logs bats enteri
 
 | Metric / Capability | Result / Details |
 |---------------------|------------------|
-| Battery life (measured) | 9.75 + (0–15 mins) hours on a 10,000 mAh battery (Nov 17–18, 2026); longer than the 8-hour target (likely affected by battery pack degradation) |
+| Battery life (measured) | 9.75 + (0–15 mins) hours on a 10,000 mAh battery; longer than the 8-hour target |
 | Battery life (theoretical) | 14.04 hours on a 10,000 mAh battery assuming 80% efficiency |
 | Current & power draw | Up to 570 mA (2.85 W) at 27 dB output power (~0.30 A at 1 dB up to 0.57 A at 27 dB) |
 | Read range (commercial tag) | Up to 3 m with 50 x 50 mm RF600981 tag (target: 2.5 m) |
