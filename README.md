@@ -10,7 +10,7 @@ The EchoNet handheld reader with its half-wave dipole antenna: PCB, 3D-printed c
 
 EchoNet is an open-source handheld UHF RFID reader built to count bats hibernating in caves by reading RFID tags attached to bats. It will be used by the DNR to track how many bats hibernate in each cave and how they move throughout the winter, supporting research on white-nose fungus / white-nose syndrome in partnership with Michigan Tech CFRES.
 
-The project is in its second semester (Fall 2026) under the Michigan Technological University Open Source Hardware Enterprise (OSHE), built by Eric Riebe and Jacob Hatch.
+The project is in its second semester (Fall 2026) under the Michigan Technological University Open Source Hardware Enterprise (OSHE)
 
 ## 🦇 Scope & Background
 
