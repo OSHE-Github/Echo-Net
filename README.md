@@ -25,7 +25,7 @@ The initial goal was a passive system at the cave entrance that logs bats enteri
 | Current & power draw | Up to 570 mA (2.85 W) at 27 dB output power (~0.30 A at 1 dB up to 0.57 A at 27 dB) |
 | Read range (commercial tag) | Up to 3 m with 50 x 50 mm RF600981 tag (target: 2.5 m) |
 | Read range (custom tag) | 3–6 inches for downsized 13.5 x 6 mm tag design (target: 2.5 m) |
-| Tag orientation | No effect on commercial tag; custom tag reads in one orientation |
+| Tag orientation | No effect on commercial tag |
 | Repeated detection | A tag in range is always read |
 | Tag cost | Reduced from ~$5 for original tags to $0.64 for LXMS21ACMK-258 (stocked on DigiKey) |
 | Half-wave dipole antenna | S11 around -16 dB (-15.98 dB) and SWR ~1.378 near 914–915 MHz; previous semester's antenna validated with upgraded reader |
