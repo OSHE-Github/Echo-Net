@@ -20,7 +20,16 @@ Follow this soldering order so tight connectors and tall components do not get i
    - Keep the tip aligned straight with each insert so it seats flush without mushrooming the surrounding plastic.
 3. Seat the soldered board into the case and secure it with fasteners into the M2 heat inserts.
 4. Apply a small amount of glue to the **case stake** (retention post) to stop the board from pushing back against the case when inserting cables or handling the unit.
-5. Add a small dab of **hot glue** to the **U.FL** connector once seated, as U.FL connections tend to work loose or pop off easily.
+
+<p align="center">
+<img src="Media/Board_Hot_Glued.jpg" alt="EchoNet final handheld reader design" width="320">
+</p>
+
+6. Add a small dab of **hot glue** to the **U.FL** connector once seated, as U.FL connections tend to work loose or pop off easily.
+
+<p align="center">
+<img src="Media/UFL_Hot_Glued.jpg" alt="EchoNet final handheld reader design" width="320">
+</p>
 
 ## 3. Flash the firmware
 
