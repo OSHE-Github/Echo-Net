@@ -35,11 +35,13 @@
 | [Vishay Dale RCG12060000Z0EA 0 Ohm 1206 Jumper (R12)](https://www.digikey.com) | 1 | $0.13 |
 | [YAGEO RC1206FR-105K1L 5.1k 1206 Resistor (R13, R14)](https://www.digikey.com) | 2 | $0.12 |
 | [PETG](https://www.prusa3d.com/product/prusament-petg-jungle-green-1kg-nfc/) | ~52.5g | $0.73 |
+| PCB Boards | 5 | $5 |
 
 
 ## RFID Tag 
 | Part | Quantity | Price |
 |------|----------|-------|
-| [Murata LXMS21ACMK-258 RFID Tag](https://www.digikey.com/en/products/detail/murata-electronics/LXMS21ACMK-258/25894255) | 4 | $0.64 |
+| [Murata LXMS21ACMK-258 RFID Tag](https://www.digikey.com/en/products/detail/murata-electronics/LXMS21ACMK-258/25894255) | 5 | $0.64 |
+| Flex PCB Antennas | 5 | $5 |
 
-## Total Cost: $569.07
+## Total Cost: $579.71
