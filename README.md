@@ -29,7 +29,6 @@ The initial goal was a passive system at the cave entrance that logs bats enteri
 | Repeated detection | A tag in range is always read |
 | Tag cost | Reduced from ~$5 for original tags to $0.64 for LXMS21ACMK-258 |
 | Half-wave dipole antenna | S11 around -16 dB (-15.98 dB) and SWR ~1.378 near 914–915 MHz; previous semester's antenna validated with upgraded reader |
-| Tag de-duplication storage | ~100,000 tags in 8 MB external PSRAM (~10,000 would fit in 512 KB internal SRAM alongside firmware) |
 
 Additional implemented capabilities:
 
