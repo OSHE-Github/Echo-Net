@@ -50,7 +50,9 @@ Follow this soldering order so tight connectors and tall components do not get i
 <p align="center">
 <img src="../Media/Soldered_Tag.jpg" width="275">
 </p> 
-   
+
+---
+
 # Antenna
 
 1. Download the `.stl` file for the antenna case.
